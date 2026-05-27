@@ -1,0 +1,12 @@
+/* src/DarkTheme.css */
+
+body.dark-theme {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+button, input, select, textarea {
+  background-color: #333333;
+  border-color: #555555;
+  color: #ffffff;
+}
