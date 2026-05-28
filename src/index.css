@@ -31,3 +31,14 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* Dark theme styles */
+body.dark {
+  --bg: #1a1a1a;
+  --surface: #2a2a2a;
+  --border: rgba(255, 255, 255, 0.2);
+  --text: #ffffff;
+  --muted: #b0b0b0;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.25);
+}

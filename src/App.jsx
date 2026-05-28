@@ -69,6 +69,7 @@ export default function App() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
 
   const loadWeather = useCallback(async (place) => {
     setLoading(true);
@@ -136,7 +137,7 @@ export default function App() {
   const units = weather?.data?.current_units;
 
   return (
-    <div className="app">
+    <div className={`app ${isDarkTheme ? "dark-theme" : "light-theme"}`}>  
       <header className="header">
         <h1 className="title">Weather</h1>
         <p className="tagline">
@@ -150,6 +151,14 @@ export default function App() {
           </a>{" "}
           (free, no API key)
         </p>
+        <label>
+          <input
+            type="checkbox"
+            checked={isDarkTheme}
+            onChange={() => setIsDarkTheme(!isDarkTheme)}
+          />
+          Dark Theme
+        </label>
       </header>
 
       <form className="search" onSubmit={search}>
