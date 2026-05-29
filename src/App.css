@@ -2,6 +2,7 @@
   max-width: 420px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 3rem;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .header {
@@ -217,4 +218,27 @@
 .muted {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* Dark theme styles */
+.app.dark {
+  background-color: #0c1222;
+  color: #e8ecf4;
+}
+
+.app.dark .input,
+.app.dark .btn,
+.app.dark .chip {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app.dark .error {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.app.dark .card {
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), #1e1e2f);
 }
