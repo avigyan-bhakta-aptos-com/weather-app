@@ -69,6 +69,7 @@ export default function App() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [theme, setTheme] = useState("light");
 
   const loadWeather = useCallback(async (place) => {
     setLoading(true);
@@ -135,10 +136,17 @@ export default function App() {
   const meta = current ? wmoLabel(current.weather_code) : null;
   const units = weather?.data?.current_units;
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   return (
-    <div className="app">
+    <div className={`app ${theme}`}> {/* Theme class applied here */} 
       <header className="header">
         <h1 className="title">Weather</h1>
+        <button onClick={toggleTheme} className="theme-toggle">
+          Switch to {theme === "light" ? "Dark" : "Light"} Theme
+        </button>
         <p className="tagline">
           Data from{" "}
           <a

@@ -31,3 +31,23 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* Dark mode styles */
+body.dark {
+  background: #0c1222;
+  color: var(--text);
+}
+
+.theme-toggle {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-dim);
+}
