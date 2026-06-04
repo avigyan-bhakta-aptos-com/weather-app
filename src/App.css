@@ -2,6 +2,12 @@
   max-width: 420px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 3rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app.dark {
+  background-color: #0c1222;
+  color: #e8ecf4;
 }
 
 .header {
