@@ -2,10 +2,20 @@
   max-width: 420px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 3rem;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .header {
   margin-bottom: 1.75rem;
+}
+
+.header__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .title {
@@ -30,6 +40,49 @@
   text-decoration: underline;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.theme-toggle__track {
+  position: relative;
+  width: 2.4rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  padding: 0.12rem;
+}
+
+.theme-toggle__thumb {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(0);
+  transition: transform 180ms ease;
+}
+
+.app[data-theme="dark"] .theme-toggle__thumb {
+  transform: translateX(1rem);
+}
+
 .search {
   display: flex;
   gap: 0.5rem;
@@ -48,6 +101,10 @@
   outline: none;
 }
 
+.input::placeholder {
+  color: var(--muted);
+}
+
 .input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-dim);
@@ -57,8 +114,8 @@
   padding: 0.65rem 1rem;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-  color: #0c1222;
+  background: var(--button-bg);
+  color: var(--button-text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -74,9 +131,9 @@
   margin: 0 0 1rem;
   padding: 0.65rem 0.85rem;
   border-radius: 10px;
-  background: rgba(248, 113, 113, 0.12);
-  border: 1px solid rgba(248, 113, 113, 0.35);
-  color: #fecaca;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
   font-size: 0.9rem;
 }
 
@@ -126,11 +183,8 @@
   padding: 1.35rem 1.25rem;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: linear-gradient(
-    160deg,
-    rgba(56, 189, 248, 0.08),
-    var(--surface)
-  );
+  background: linear-gradient(160deg, var(--accent-dim), var(--surface));
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
 }
 
 .card__location {
@@ -196,7 +250,7 @@
 .stat {
   padding: 0.75rem 0.85rem;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 

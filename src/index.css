@@ -13,6 +13,11 @@
   --muted: #94a3b8;
   --accent: #38bdf8;
   --accent-dim: rgba(56, 189, 248, 0.15);
+  --button-text: #0c1222;
+  --button-bg: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.35);
+  --error-text: #fecaca;
   font-family: "DM Sans", system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -23,9 +28,27 @@
   -webkit-font-smoothing: antialiased;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f8fc;
+  --surface: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dim: rgba(2, 132, 199, 0.12);
+  --button-text: #ffffff;
+  --button-bg: linear-gradient(135deg, #0369a1, #0ea5e9);
+  --error-bg: rgba(239, 68, 68, 0.08);
+  --error-border: rgba(239, 68, 68, 0.25);
+  --error-text: #b91c1c;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
 }
 
 #root {

@@ -69,6 +69,7 @@ export default function App() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [theme, setTheme] = useState("dark");
 
   const loadWeather = useCallback(async (place) => {
     setLoading(true);
@@ -136,20 +137,37 @@ export default function App() {
   const units = weather?.data?.current_units;
 
   return (
-    <div className="app">
+    <div className="app" data-theme={theme}>
       <header className="header">
-        <h1 className="title">Weather</h1>
-        <p className="tagline">
-          Data from{" "}
-          <a
-            href="https://open-meteo.com/"
-            target="_blank"
-            rel="noreferrer noopener"
+        <div className="header__top">
+          <div>
+            <h1 className="title">Weather</h1>
+            <p className="tagline">
+              Data from{" "}
+              <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Open-Meteo
+              </a>{" "}
+              (free, no API key)
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))}
+            aria-pressed={theme === "dark"}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
-            Open-Meteo
-          </a>{" "}
-          (free, no API key)
-        </p>
+            <span className="theme-toggle__label">{theme === "dark" ? "Dark" : "Light"}</span>
+            <span className="theme-toggle__track" aria-hidden="true">
+              <span className="theme-toggle__thumb" />
+            </span>
+          </button>
+        </div>
       </header>
 
       <form className="search" onSubmit={search}>
